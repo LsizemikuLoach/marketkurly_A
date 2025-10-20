@@ -1,0 +1,588 @@
+/* style.css */
+
+/* 1. 기본 설정 및 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Noto Sans KR이 없으면 시스템 폰트 사용 */
+    font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background-color: #fff;
+    color: #333;
+    min-width: 1050px; /* PC 웹 최소 너비 기준 */
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.inner {
+    width: 1050px; /* 메인 콘텐츠 영역 너비: 1050px로 통일 */
+    margin: 0 auto;
+}
+
+/* 2. 상단 미니바 (.top-bar) - (원래 스타일 유지) */
+.top-bar {
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.top-bar .inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 6px 0;
+    height: 30px;
+}
+
+.top-bar ul {
+    display: flex;
+    list-style: none;
+}
+
+.top-bar li {
+    position: relative;
+    font-size: 12px;
+    padding: 0 10px;
+    color: #666;
+}
+
+/* 구분선 '|' 스타일 */
+.top-bar li:not(:last-child)::after {
+    content: "";
+    width: 1px;
+    height: 10px;
+    background-color: #ddd;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: transparent;
+}
+
+.top-bar a {
+    text-decoration: none;
+    color: #666;
+    transition: color 0.2s;
+}
+
+.top-bar a:hover {
+    color: #5f0080;
+}
+
+/* 고객센터 드롭다운 수정 */
+.top-bar li.customer-center {
+    position: relative;
+    cursor: pointer;
+    padding-right: 18px;
+}
+
+.top-bar li.customer-center::after {
+    content: "▼";
+    font-size: 9px;
+    color: #666;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.2s;
+}
+
+.top-bar li.customer-center:hover::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.top-bar li.customer-center .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%; /* ✅ 여기 변경됨 (28px → 100%) */
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    min-width: 140px;
+    z-index: 999; /* ✅ 다른 요소 위로 */
+}
+
+.top-bar li.customer-center:hover .dropdown {
+    display: block;
+}
+
+.dropdown li {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    background-color: #fff;
+}
+
+.dropdown li:hover {
+    background-color: #f9f9f9;
+}
+
+.dropdown li:last-child {
+    border-bottom: none;
+}
+
+.dropdown li a {
+    font-size: 12px;
+    color: #555;
+}
+
+.top-bar li.customer-center:hover .dropdown {
+    display: block;
+}
+
+/* 3. 헤더 영역 (로고, 검색, 아이콘) - (원래 스타일 유지) */
+header {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.header-container {
+    width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* padding: 1px 0; */
+}
+
+.logo-area {
+    display: flex;
+    align-items: flex-end;
+}
+
+.logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #5f0080;
+    margin-right: 15px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.kurly-menu {
+    margin-bottom: 5px;
+}
+
+.kurly-menu a {
+    color: #666;
+    font-size: 16px;
+    padding: 0 8px;
+    font-weight: 600;
+}
+
+.kurly-menu a.active {
+    color: #5f0080;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+}
+
+.kurly-menu .divider {
+    display: inline-block;
+    width: 1px;
+    height: 10px;
+    background: #ccc;
+    vertical-align: middle;
+}
+
+.search-area {
+    display: flex;
+    align-items: center;
+    border: 1px solid #5f0080;
+    border-radius: 6px;
+    padding: 0 15px;
+    width: 400px;
+    height: 48px;
+    position: relative;
+    right: 60px;
+    top: 5px;
+}
+
+.search-area input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    height: 100%;
+}
+
+.search-area button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding-left: 10px;
+}
+
+.search-area button img{
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-icons img {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+/* 4. 내비게이션 바 (.menu-bar) - (원래 스타일 유지) */
+.menu-bar {
+    background-color: #fff;
+    border-bottom: 1px solid #e9e9e9;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.menu-bar .inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 55px;
+}
+
+.category-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 180px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+}
+
+.category-menu a {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.category-menu .hamburger-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.main-menu {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 30px;
+    margin-left: 20px;
+}
+
+.main-menu li a {
+    font-weight: 500;
+    font-size: 16px;
+    padding: 0px 5px;
+    line-height: 55px;
+}
+
+.main-menu li a:hover {
+    color: #5f0080;
+}
+
+.delivery-info a {
+    font-weight: 500;
+    font-size: 13px;
+    color: #5f0080;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 6px 10px;
+    transition: all 0.2s ease;
+}
+
+.delivery-info a:hover {
+    background-color: #f3e8ff;
+    color: #4a0072;
+    border-color: #5f0080;
+}
+
+/* 5. 메인 슬라이더 (.main-slider) - (원래 스타일 유지) */
+.main-slider {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider-item {
+    width: 100%;
+    flex-shrink: 0;
+    height: 400px;
+}
+
+.slider-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 좌우 버튼 - (원래 스타일 유지) */
+.slider-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.slider-button:hover {
+    opacity: 1;
+}
+
+.slider-button.prev {
+    left: 20px;
+}
+
+.slider-button.next {
+    right: 20px;
+}
+
+/* 하단 컨트롤 - (전체 보기만 남도록 원래 스타일 유지) */
+.slider-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 50%;
+    transform: translateX(525px); /* inner 중앙에서 오른쪽 끝으로 이동 */
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    z-index: 15;
+}
+
+.slider-count {
+    margin-right: 10px;
+}
+
+.slider-all {
+    background: none;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 0;
+}
+
+/* 6. 상품 슬라이더 (.product-slider) */
+.product-slider {
+    width: 1050px;
+    margin: 40px auto;
+    padding: 0;
+}
+
+/* ✅ 타이틀 및 부제목 가운데 정렬 */
+.product-slider h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* ✅ 부제목 가운데 정렬 */
+.product-slider p{
+    color: #666;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.product-slider .slider-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.product-slider .slider-container::-webkit-scrollbar {
+    display: none;
+}
+
+
+.product-slider .slider-track {
+    display: inline-flex;
+    justify-content: flex-start;
+    gap: 20px;
+    transition: none;
+}
+
+/* 상품 카드 전체 스타일 */
+.product-card {
+  position: relative;
+  width: 249px;
+  height: 380px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.product-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* 🛒 담기 버튼 — 이미지 아래, 상품명 위 */
+.cart-btn {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px 0;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* hover 시 색상 변화 */
+.cart-btn:hover {
+  background-color: #5f0080;
+  color: #fff;
+  border-color: #5f0080;
+}
+
+/* 상품 정보 부분 */
+.product-name {
+  font-size: 14px;
+  color: #333;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.product-price {
+  font-weight: bold;
+  color: #111;
+  margin-top: 5px;
+}
+
+.product-price .discount {
+  color: #ff4d4f;
+  margin-right: 4px;
+}
+
+.reviews {
+  color: #999;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+
+
+/* 7. 푸터 (Footer) - (원래 스타일 유지) */
+footer {
+    background-color: #f7f7f7;
+    padding: 40px 0;
+    font-size: 13px;
+    color: #555;
+    border-top: 1px solid #eaeaea;
+}
+
+.footer-container {
+    width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.footer-logo h3 {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.footer-info {
+    flex-grow: 1;
+}
+
+.footer-info p {
+    margin: 3px 0;
+    line-height: 1.7;
+    color: #666;
+}
+
+.footer-links, .footer-sns {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.footer-links a {
+    color: #666;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #5f0080;
+}
+
+.footer-sns {
+    margin-top: 15px;
+}
+
+.footer-sns img {
+    width: 30px;
+    height: 30px;
+}
+
+.promo-banner {
+    display: none;
+}

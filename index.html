@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마켓컬리 클론</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts 필기체 Kurly 스타일 -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 🔽 상단 미니바 추가 -->
+    <div class="top-bar">
+        <div class="inner">
+            <ul>
+                <li><a href="#">회원가입</a></li>
+                <li><a href="#">로그인</a></li>
+                <li class="customer-center">
+                    <a href="#">고객센터</a>
+                    <ul class="dropdown">
+                        <li><a href="#">공지사항</a></li>
+                        <li><a href="#">자주 묻는 질문</a></li>
+                        <li><a href="#">1:1 문의</a></li>
+                        <li><a href="#">대량주문 문의</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <h1 class="logo">Kurly</h1>
+                <div class="kurly-menu">
+                    <a href="#" class="active">마켓컬리</a>
+                    <span class="divider"></span>
+                    <a href="#">뷰티컬리</a>
+                </div>
+            </div>
+
+            <div class="search-area">
+                <input type="text" placeholder="검색어를 입력해주세요">
+                <button><img src="img/free-icon-magnifier-2319177.png" alt="검색"></button>
+            </div>
+
+            <div class="header-icons">
+                <img src="img/free-icon-location-3865991.png" alt="내 정보">
+                <img src="img/free-icon-heart-1077035.png" alt="즐겨찾기">
+                <img src="img/free-icon-cart-9536666.png" alt="장바구니">
+            </div>
+        </div>
+    </header>
+<nav class="menu-bar">
+    <div class="inner">
+        <!-- 전체 카테고리 -->
+        <div class="category-menu">
+            <img src="img/free-icon-burger-menu-17807662.png" alt="전체 카테고리" class="hamburger-icon">
+            <a href="#">카테고리</a>
+        </div>
+
+        <!-- 신상품 / 베스트 / 알림쇼핑 / 특가 메뉴 -->
+        <ul class="main-menu">
+            <li><a href="#">신상품</a></li>
+            <li><a href="#">베스트</a></li>
+            <li><a href="#">알림쇼핑</a></li>
+            <li><a href="#">특가/혜택</a></li>
+        </ul>
+        <div class="delivery-info">
+            <a href="#">샛별·하루 배송안내</a>
+        </div>
+    </div>
+</nav>
+<!-- 기존 코드 아래에 추가 -->
+<section class="main-slider">
+    <div class="slider-container">
+        <div class="slider-track">
+            <div class="slider-item"><img src="image/slide1.png" alt="슬라이드1"></div>
+            <div class="slider-item"><img src="image/slide2.jpg" alt="슬라이드2"></div>
+            <div class="slider-item"><img src="image/slide3.png" alt="슬라이드3"></div>
+            <div class="slider-item"><img src="image/slide4.jpg" alt="슬라이드4"></div>
+            <div class="slider-item"><img src="image/slide5.jpg" alt="슬라이드5"></div>
+            <!-- 필요시 이미지 추가 -->
+        </div>
+
+        <!-- 좌우 버튼 -->
+        <button class="slider-button prev">&#10094;</button>
+        <button class="slider-button next">&#10095;</button>
+    </div>
+
+    <!-- 하단 컨트롤 -->
+    <div class="slider-controls">
+        <div class="slider-count">1 / 3</div>
+        <button class="slider-all">전체 보기</button>
+    </div>
+</section>
+
+<script>
+    const track = document.querySelector('.slider-track');
+    const items = document.querySelectorAll('.slider-item');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    const countDisplay = document.querySelector('.slider-count');
+    let currentIndex = 0;
+    const total = items.length;
+
+    function updateSlider() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        countDisplay.textContent = `${currentIndex + 1} / ${total}`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + total) % total;
+        updateSlider();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % total;
+        updateSlider();
+    });
+</script>
+
+<section class="product-slider">
+  <h2>🔥 원더컬리 베스트셀러 초특가 ></h2>
+  <p>지금이 담을 타이밍, 최대 66% 할인중!</p>
+  <div class="slider-container">
+    <div class="slider-track">
+      <div class="product-card">
+        <!-- <span class="badge">원더핫딜</span> -->
+        <img src="image/food1.jpg" alt="상품1">
+        <button class="cart-btn">🛒 담기</button>
+        <p class="product-name">[사리원] 소불고기 전골</p>
+        <p class="product-price"><span class="discount">25%</span> 11,925원~</p>
+        <p class="reviews">💬 9,999+</p>
+      </div>
+      <div class="product-card">
+        <!-- <span class="badge">원더핫딜</span> -->
+        <img src="image/food2.jpg" alt="상품2">
+        <button class="cart-btn">🛒 담기</button>
+        <p class="product-name">[라콩비에트] AOP 가염버터 (15gx10개입)</p>
+        <p class="product-price"><span class="discount">14%</span> 11,980원~</p>
+        <p class="reviews">💬 9,999+</p>
+      </div>
+        <div class="product-card">
+          <!-- <span class="badge">원더핫딜</span> -->
+          <img src="image/food3.jpeg" alt="상품3">
+          <button class="cart-btn">🛒 담기</button>
+          <p class="product-name">[사미헌] 갈비탕</p>
+          <p class="product-price"><span class="discount">20%</span> 4,760원~</p>
+          <p class="reviews">💬 9,999+</p>
+        </div>
+        <div class="product-card">
+          <!-- <span class="badge">원더핫딜</span> -->
+          <img src="image/food4.jpg" alt="상품4">
+          <button class="cart-btn">🛒 담기</button>
+          <p class="product-name">[조선호텔] 조선호텔 꿔바로우 450g</p>
+          <p class="product-price"><span class="discount">18%</span> 8,240원~</p>
+          <p class="reviews">💬 9,999+</p>
+        </div>
+            </div>
+
+            <!-- Market Kurly 스타일 Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <h3>고객행복센터</h3>
+    </div>
+    <div class="footer-info">
+      <p>고객센터: 1644-1107 | 운영시간: 평일 07:00 ~ 18:00</p>
+      <p>사업자등록번호: 123-45-67890 | 대표: 홍길동</p>
+      <p>주소: 서울시 강남구 OO로 123</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">고객센터</a>
+    </div>
+    <div class="footer-sns">
+      <a href="#"><img src="images/instagram.png" alt="인스타그램"></a>
+      <a href="#"><img src="images/facebook.png" alt="페이스북"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
